@@ -1,0 +1,617 @@
+
+/* =====================================
+   GENERAL PAGE STYLING
+===================================== */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, 'Times New Roman', serif;
+    background-color: #F8F6F1;
+    color: #4D453D;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+
+/* NAVIGATION BAR */
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding: 25px 7%;
+
+    background-color: #F8F6F1;
+    border-bottom: 1px solid #E8E2D9;
+}
+
+.logo {
+    font-size: 23px;
+    font-weight: bold;
+    letter-spacing: -1px;
+}
+
+nav {
+    display: flex;
+    gap: 25px;
+}
+
+nav a {
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    color: #776D62;
+    transition: 0.3s;
+}
+
+nav a:hover {
+    color: #B18C6A;
+}
+
+
+/* =====================================
+   WELCOME SECTION
+===================================== */
+
+.welcome {
+    text-align: center;
+    padding: 95px 20px 85px;
+    max-width: 900px;
+    margin: auto;
+}
+
+.eyebrow {
+    font-family: Arial, sans-serif;
+    font-size: 10px;
+    letter-spacing: 3px;
+    color: #A68B70;
+    margin-bottom: 20px;
+}
+
+.welcome h1 {
+    font-size: clamp(38px, 5vw, 65px);
+    line-height: 1.15;
+    font-weight: normal;
+    margin-bottom: 20px;
+}
+
+.welcome h1 em {
+    color: #AE8F70;
+}
+
+.welcome-description {
+    font-family: Arial, sans-serif;
+    color: #82776B;
+    font-size: 14px;
+    line-height: 1.8;
+    max-width: 560px;
+    margin: 0 auto 30px;
+}
+
+.main-button,
+.add-button {
+    display: inline-block;
+    background-color: #A88C70;
+    color: white;
+    padding: 14px 25px;
+    border-radius: 4px;
+    font-family: Arial, sans-serif;
+    font-size: 12px;
+    transition: 0.3s;
+}
+
+.main-button:hover,
+.add-button:hover {
+    background-color: #806B55;
+}
+
+
+/* =====================================
+   VISION BOARD SECTION
+===================================== */
+
+.board-section {
+    padding: 55px 7%;
+}
+
+.board-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+}
+
+.board-heading h2 {
+    font-size: 38px;
+    font-weight: normal;
+    margin-bottom: 8px;
+}
+
+.board-heading p:not(.eyebrow) {
+    font-family: Arial, sans-serif;
+    color: #82776B;
+    font-size: 13px;
+}
+
+.add-button {
+    background-color: transparent;
+    border: 1px solid #A88C70;
+    color: #806B55;
+}
+
+.add-button:hover {
+    color: white;
+}
+
+
+/* =====================================
+   CATEGORY FILTERS
+===================================== */
+
+.categories {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-bottom: 35px;
+}
+
+.category {
+    border: 1px solid #DED5CA;
+    background: transparent;
+    padding: 10px 18px;
+    border-radius: 30px;
+
+    font-family: Arial, sans-serif;
+    font-size: 11px;
+    color: #776D62;
+    cursor: pointer;
+}
+
+.category.active,
+.category:hover {
+    background-color: #A88C70;
+    color: white;
+    border-color: #A88C70;
+}
+
+
+/* =====================================
+   PINTEREST STYLE GRID
+===================================== */
+
+.vision-grid {
+    columns: 3;
+    column-gap: 25px;
+}
+
+.vision-card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 25px;
+
+    background-color: white;
+    border-radius: 8px;
+    overflow: hidden;
+
+    break-inside: avoid;
+    box-shadow: 0 3px 15px rgba(70, 55, 40, 0.06);
+
+    transition: transform 0.3s;
+}
+
+.vision-card:hover {
+    transform: translateY(-5px);
+}
+
+.vision-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+}
+
+.card-info {
+    padding: 17px;
+}
+
+.card-category {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #A88C70;
+}
+
+.card-info h3 {
+    font-size: 19px;
+    font-weight: normal;
+    margin-top: 8px;
+    line-height: 1.4;
+}
+
+
+/* =====================================
+   QUOTE CARDS
+===================================== */
+
+.quote-card {
+    min-height: 260px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    padding: 30px;
+    background-color: #E9DFD2;
+    text-align: center;
+}
+
+.quote-card-two {
+    background-color: #D8D4C7;
+}
+
+.quote-content span {
+    font-size: 25px;
+    color: #A88C70;
+}
+
+.quote-content h3 {
+    font-size: 25px;
+    line-height: 1.5;
+    font-weight: normal;
+    margin: 18px 0;
+}
+
+.quote-content p {
+    font-family: Arial, sans-serif;
+    font-size: 9px;
+    letter-spacing: 2px;
+    color: #817366;
+}
+
+
+/* =====================================
+   ADD INSPIRATION SECTION
+===================================== */
+
+.add-inspiration {
+    text-align: center;
+    padding: 85px 20px;
+    background-color: #EEE8DF;
+}
+
+.add-inspiration h2 {
+    font-size: 36px;
+    font-weight: normal;
+    margin-bottom: 15px;
+}
+
+.add-inspiration p:not(.eyebrow) {
+    font-family: Arial, sans-serif;
+    font-size: 13px;
+    line-height: 1.8;
+    color: #82776B;
+}
+
+.coming-soon {
+    margin-top: 20px;
+    font-style: italic;
+}
+
+
+/* =====================================
+   FOOTER
+===================================== */
+
+footer {
+    padding: 35px;
+    text-align: center;
+    background-color: #4D453D;
+    color: white;
+}
+
+footer p {
+    font-size: 14px;
+    letter-spacing: 3px;
+    margin-bottom: 8px;
+}
+
+footer span {
+    font-size: 11px;
+    color: #D5C8B7;
+}
+
+
+/* =====================================
+   RESPONSIVE DESIGN
+===================================== */
+
+@media (max-width: 900px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 20px;
+    }
+
+    nav {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .vision-grid {
+        columns: 2;
+    }
+
+}
+
+@media (max-width: 550px) {
+
+    .welcome {
+        padding: 65px 20px;
+    }
+
+    .board-heading {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 20px;
+    }
+
+    .vision-grid {
+        columns: 1;
+    }
+
+    nav {
+        gap: 14px;
+    }
+
+}
+
+
+
+.add-inspiration-page {
+    max-width: 650px;
+    margin: 60px auto;
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(75, 65, 55, 0.10);
+}
+
+.add-inspiration-page h1 {
+    text-align: center;
+    margin-bottom: 10px;
+    font-size: 38px;
+    color: #51483f;
+}
+
+.add-inspiration-page p {
+    text-align: center;
+    margin-bottom: 30px;
+    color: #82766b;
+    font-size: 17px;
+}
+
+/* Stack form fields vertically */
+.add-inspiration-page form {
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+}
+
+/* Field labels */
+.add-inspiration-page label {
+    display: block;
+    font-size: 17px;
+    font-weight: bold;
+    color: #51483f;
+    margin-top: 12px;
+}
+
+/* Text fields and dropdown */
+.add-inspiration-page input[type="text"],
+.add-inspiration-page textarea,
+.add-inspiration-page select {
+    display: block;
+    width: 100%;
+    box-sizing: border-box;
+    padding: 13px;
+    border: 1px solid #d8cec3;
+    border-radius: 8px;
+    background-color: #faf8f5;
+    font-family: inherit;
+    font-size: 15px;
+    color: #51483f;
+}
+
+/* Picture upload */
+.add-inspiration-page input[type="file"] {
+    display: block;
+    width: 100%;
+    padding: 10px 0;
+    font-family: inherit;
+}
+
+/* Quote box */
+.add-inspiration-page textarea {
+    min-height: 110px;
+    resize: vertical;
+}
+
+/* Submit button */
+.add-inspiration-page button {
+    margin-top: 20px;
+    padding: 14px;
+    border: none;
+    border-radius: 25px;
+    background-color: #8c9b83;
+    color: white;
+    font-family: inherit;
+    font-size: 16px;
+    cursor: pointer;
+    transition: background-color 0.3s;
+}
+
+.add-inspiration-page button:hover {
+    background-color: #71836a;
+}
+
+/* Back link */
+.add-inspiration-page > a {
+    display: block;
+    text-align: center;
+    margin-top: 25px;
+    color: #82766b;
+    text-decoration: none;
+}
+
+.add-inspiration-page > a:hover {
+    text-decoration: underline;
+}
+
+/* Mobile layout */
+@media (max-width: 700px) {
+    .add-inspiration-page {
+        margin: 25px 15px;
+        padding: 25px;
+    }
+
+    .add-inspiration-page h1 {
+        font-size: 30px;
+    }
+}
+
+
+
+/* Navigation bar */
+.main-navigation {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 12px;
+    padding: 18px;
+    background-color: #f8f5f0;
+}
+
+/* Navigation buttons */
+.nav-button {
+    text-decoration: none;
+    color: #51483f;
+    background-color: #e9e2d9;
+    padding: 10px 18px;
+    border-radius: 25px;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.nav-button:hover {
+    background-color: #8c9b83;
+    color: white;
+}
+
+/* Vision board cards */
+.pin-card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 20px;
+    padding: 12px;
+    box-sizing: border-box;
+    background-color: white;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px rgba(0,0,0,0.08);
+    break-inside: avoid;
+}
+
+.pin-card img {
+    width: 100%;
+    height: auto;
+    display: block;
+    border-radius: 9px;
+}
+
+.pin-card h3 {
+    color: #51483f;
+    margin-bottom: 5px;
+}
+
+.pin-category {
+    color: #8c9b83;
+    font-weight: bold;
+    font-size: 13px;
+}
+
+
+.add-inspiration-button {
+    display: inline-block;
+    background-color: #8c9b83;
+    color: white;
+    padding: 12px 24px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-size: 15px;
+    transition: 0.3s;
+}
+
+.add-inspiration-button:hover {
+    background-color: #71836a;
+}
+
+
+/* Edit and Delete buttons on vision board cards */
+
+.card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 15px;
+    align-items: center;
+}
+
+.edit-button,
+.delete-button {
+    display: inline-block;
+    padding: 9px 18px;
+    border: none;
+    border-radius: 20px;
+    text-decoration: none;
+    font-family: inherit;
+    font-size: 14px;
+    cursor: pointer;
+}
+
+.edit-button {
+    background-color: #e9e2d9;
+    color: #51483f;
+}
+
+.edit-button:hover {
+    background-color: #d8cec3;
+}
+
+.delete-button {
+    background-color: #b97870;
+    color: white;
+}
+
+.delete-button:hover {
+    background-color: #995d56;
+}
+
+.card-actions form {
+    margin: 0;
+}
+
+
+
+
+
+
+
+
+
+
+

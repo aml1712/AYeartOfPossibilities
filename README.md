@@ -67,7 +67,7 @@ PAGE 5 : MY PICTURES
 
 4. WireFrames
 --------------------
-(WireFrames/HomePageWireFrame.png)
+(/WireFrames/HomePageWireFrame.png)
 
 
 

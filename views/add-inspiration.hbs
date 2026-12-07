@@ -1,0 +1,56 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Inspiration | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+   <nav class="main-navigation">
+    <a href="/" class="nav-button">Home</a>
+    <a href="/goals" class="nav-button">My Goals</a>
+    <a href="/memories" class="nav-button">My Memories</a>
+    <a href="/progress" class="nav-button">My Progress</a>
+    <a href="/pictures" class="nav-button">My Pictures</a>
+    <a href="/add-inspiration" class="nav-button">Add Inspiration +</a>
+</nav>
+
+    <main class="add-inspiration-page">
+        <h1>Add to Your Vision Board</h1>
+        <p>Collect the pictures, quotes, and ideas that inspire you.</p>
+
+        <form action="/add-inspiration" method="POST"
+              enctype="multipart/form-data">
+
+            <label for="image">Upload an Inspiration Picture</label>
+            <input type="file" id="image" name="image" accept="image/*">
+
+            <label for="quote">Inspirational Quote</label>
+            <textarea id="quote" name="quote"
+                      placeholder="Write something that inspires you..."></textarea>
+
+            <label for="caption">Caption</label>
+            <input type="text" id="caption" name="caption"
+                   placeholder="Add a title or description">
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="">Choose a category</option>
+                <option value="Travel">Travel</option>
+                <option value="Fitness">Fitness</option>
+                <option value="Career">Career</option>
+                <option value="Education">Education</option>
+                <option value="Personal Growth">Personal Growth</option>
+            </select>
+
+            <button type="submit">Add to My Vision Board</button>
+        </form>
+
+        <a href="/">Back to Vision Board</a>
+    </main>
+
+</body>
+</html>

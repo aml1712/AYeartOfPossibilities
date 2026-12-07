@@ -1,0 +1,60 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Inspiration</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <main class="add-inspiration-page">
+        <h1>Edit Your Inspiration</h1>
+        <p>Update your picture, quote, caption, or category.</p>
+
+        <form action="/edit-inspiration/{{inspiration.id}}"
+              method="POST" enctype="multipart/form-data">
+
+            {{#if inspiration.image}}
+                <label>Current Picture</label>
+                <img src="{{inspiration.image}}" alt="Current inspiration"
+                     style="width: 100%; max-height: 250px; object-fit: contain;">
+            {{/if}}
+
+            <label for="image">Replace Picture (optional)</label>
+            <input type="file" id="image" name="image" accept="image/*">
+
+            <label for="quote">Inspirational Quote</label>
+            <textarea id="quote" name="quote">{{inspiration.quote}}</textarea>
+
+            <label for="caption">Caption</label>
+            <input type="text" id="caption" name="caption"
+                   value="{{inspiration.caption}}">
+
+            <label for="category">Category</label>
+            <select id="category" name="category" required>
+                <option value="Travel">Travel</option>
+                <option value="Fitness">Fitness</option>
+                <option value="Career">Career</option>
+                <option value="Education">Education</option>
+                <option value="Personal Growth">Personal Growth</option>
+            </select>
+
+            <button type="submit">Save Changes</button>
+        </form>
+
+        <a href="/">Cancel and Return Home</a>
+    </main>
+
+</body>
+</html>
