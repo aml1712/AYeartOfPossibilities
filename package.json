@@ -1,0 +1,27 @@
+{
+  "name": "ayeartofpossibilities",
+  "version": "1.0.0",
+  "description": "A Year of Possibilities – A digital Vision Board & Goal Tracker",
+  "main": "app.js",
+  "scripts": {
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "start": "node app.js"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/aml1712/AYeartOfPossibilities.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "bugs": {
+    "url": "https://github.com/aml1712/AYeartOfPossibilities/issues"
+  },
+  "homepage": "https://github.com/aml1712/AYeartOfPossibilities#readme",
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "express": "^5.3.0",
+    "hbs": "^4.4.0"
+  }
+}
