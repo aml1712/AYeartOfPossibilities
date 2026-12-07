@@ -1,0 +1,92 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Memory | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>Edit Memory</h1>
+        <p>Update the details of a moment worth remembering.</p>
+    </header>
+
+    <main class="memory-form-container">
+
+        <form action="/edit-memory/{{memory.id}}"
+              method="POST"
+              enctype="multipart/form-data">
+
+            <div class="memory-form-group">
+                <label for="title">Memory Title</label>
+                <input type="text" id="title" name="title"
+                       value="{{memory.title}}" required>
+            </div>
+
+            <div class="memory-form-group">
+                <label for="goalId">Related Goal</label>
+                <select id="goalId" name="goalId" required>
+                    {{#each goals}}
+                        <option value="{{id}}"
+                            {{#if selected}}selected{{/if}}>
+                            {{title}}
+                        </option>
+                    {{/each}}
+                </select>
+            </div>
+
+            <div class="memory-form-group">
+                <label for="date">Date of Accomplishment</label>
+                <input type="date" id="date" name="date"
+                       value="{{memory.inputDate}}" required>
+            </div>
+
+            <div class="memory-form-group">
+                <label>Current Photo</label>
+
+                {{#if memory.image}}
+                    <img src="{{memory.image}}" alt="Current memory photo"
+                         style="width: 200px; border-radius: 10px;">
+                {{else}}
+                    <p>No photo uploaded.</p>
+                {{/if}}
+            </div>
+
+            <div class="memory-form-group">
+                <label for="image">Replace Photo (Optional)</label>
+                <input type="file" id="image" name="image"
+                       accept="image/*">
+            </div>
+
+            <div class="memory-form-group">
+                <label for="reflection">Your Reflection</label>
+                <textarea id="reflection" name="reflection"
+                          rows="5" required>{{memory.reflection}}</textarea>
+            </div>
+
+            <div class="memory-form-actions">
+                <button type="submit" class="add-button">
+                    Save Changes
+                </button>
+
+                <a href="/memories" class="cancel-button">Cancel</a>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>

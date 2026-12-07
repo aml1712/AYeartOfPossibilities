@@ -8,7 +8,7 @@
     <link rel="stylesheet" href="/css/style.css">
 </head>
 
-<body>
+<body class="goals-page">
 
     <nav class="main-navigation">
         <a href="/" class="nav-button">Home</a>
@@ -19,16 +19,15 @@
         <a href="/inspo" class="nav-button">Add Inspiration +</a>
     </nav>
 
-    <main class="goals-page">
+    <header class="goals-header">
+        <p class="eyebrow">I CAN DO IT. I WILL DO IT. I DESERVE IT.</p>
+        <h1>My Year Goals</h1>
+        <p>Nothing will stop me from living the life of my <em>dreams</em>.</p>
+    </header>
 
-        <header class="goals-header">
-            <h1>My Goals</h1>
-            <p>Dream big. Make a plan. Achieve something amazing.</p>
-        </header>
+    <main class="goals-container">
 
-        <!-- Goal Statistics -->
         <section class="goal-statistics">
-
             <div class="goal-stat-card">
                 <h2>{{totalGoals}}</h2>
                 <p>Total Goals</p>
@@ -36,39 +35,29 @@
 
             <div class="goal-stat-card">
                 <h2>{{completedGoals}}</h2>
-                <p>Completed</p>
+                <p>Accomplished</p>
             </div>
 
             <div class="goal-stat-card">
                 <h2>{{remainingGoals}}</h2>
-                <p>Remaining</p>
+                <p>Still to Achieve</p>
             </div>
-
         </section>
 
-        <!-- Add a Goal -->
         <section class="add-goal-section">
-
             <h2>Create a New Goal</h2>
-            <p>What would you like to accomplish?</p>
+            <p>Create a life you can't wait to wake up to.</p>
 
             <form action="/add-goal" method="POST">
 
                 <label for="title">Goal Title</label>
-                <input
-                    type="text"
-                    id="title"
-                    name="title"
-                    placeholder="Example: Visit Italy"
-                    required
-                >
+                <input type="text" id="title" name="title"
+                       placeholder="Example: Visit California" required>
 
                 <label for="description">Description</label>
-                <textarea
-                    id="description"
-                    name="description"
-                    placeholder="Describe what you want to accomplish..."
-                ></textarea>
+                <textarea id="description" name="description"
+                          placeholder="Describe what you want to accomplish..."
+                          required></textarea>
 
                 <label for="category">Category</label>
                 <select id="category" name="category" required>
@@ -81,23 +70,15 @@
                 </select>
 
                 <label for="targetDate">Target Date</label>
-                <input
-                    type="date"
-                    id="targetDate"
-                    name="targetDate"
-                    required
-                >
+                <input type="date" id="targetDate" name="targetDate" required>
 
-                <button type="submit">+ Add My Goal</button>
+                <button type="submit">+ Add Goal</button>
 
             </form>
-
         </section>
 
-        <!-- Goal Checklist -->
-        <section class="goal-list-section">
-
-            <h2>My Goal Checklist</h2>
+        <section class="goals-list-section">
+            <h2>My Goal List</h2>
 
             {{#if goals.length}}
 
@@ -111,22 +92,25 @@
                                 <span class="goal-category">{{category}}</span>
 
                                 {{#if completed}}
-                                    <span class="goal-status">Completed</span>
+                                    <span class="goal-status completed">Completed ✓</span>
                                 {{else}}
                                     <span class="goal-status">In Progress</span>
                                 {{/if}}
                             </div>
 
                             <h3>{{title}}</h3>
-
                             <p>{{description}}</p>
 
                             <p class="goal-date">
                                 Target Date: {{targetDate}}
                             </p>
 
+                            {{#if completed}}
+                                <p>Completed on: {{completionDate}}</p>
+                            {{/if}}
+
                             <form action="/complete-goal/{{id}}" method="POST">
-                                <button type="submit">
+                                <button type="submit" class="complete-button">
                                     {{#if completed}}
                                         Mark as Incomplete
                                     {{else}}
@@ -141,14 +125,13 @@
                                     Edit
                                 </a>
 
-                                <form
-                                    action="/delete-goal/{{id}}"
-                                    method="POST"
-                                    onsubmit="return confirm('Delete this goal?');"
-                                >
+                                <form action="/delete-goal/{{id}}" method="POST"
+                                      onsubmit="return confirm('Are you sure you want to delete this goal?');">
+
                                     <button type="submit" class="delete-button">
                                         Delete
                                     </button>
+
                                 </form>
 
                             </div>
@@ -162,7 +145,8 @@
             {{else}}
 
                 <p class="no-goals">
-                    You haven't added any goals yet. Start by creating your first one!
+                    You haven't added any goals yet.
+                    Start by creating your first one!
                 </p>
 
             {{/if}}

@@ -1,0 +1,97 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Memories | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>My Memories</h1>
+        <p>My collection of this years' beautiful moments, milestones, and accomplishments.</p>
+    </header>
+
+    <main class="memories-container">
+
+        <div class="memories-heading">
+            <h2>Collect Beautiful Moments</h2>
+            <a href="/add-memory" class="add-button">
+                + Add a Memory
+            </a>
+        </div>
+
+        {{#if memories.length}}
+
+            <div class="memories-grid">
+
+                {{#each memories}}
+
+                    <div class="memory-card">
+
+                        {{#if image}}
+                            <img src="{{image}}" alt="{{title}}">
+                        {{/if}}
+
+                        <div class="memory-content">
+                            <h3>{{title}}</h3>
+
+                            <p class="memory-date">
+                                {{date}}
+                            </p>
+
+                            <p>{{reflection}}</p>
+
+                            <p class="memory-goal">
+                                Goal: {{goalTitle}}
+                            </p>
+
+                            <div class="card-actions">
+                                <a href="/edit-memory/{{id}}" class="edit-button">
+                                    Edit
+                                </a>
+
+                                <form action="/delete-memory/{{id}}" method="POST"
+                                    onsubmit="return confirm('Delete this memory?');">
+
+                                    <button type="submit" class="delete-button">
+                                        Delete
+                                    </button>
+
+                                </form>
+                            </div>
+                        </div>
+
+                    </div>
+
+                {{/each}}
+
+            </div>
+
+        {{else}}
+
+            <div class="empty-memories">
+                <h2>Your memory collection starts here!</h2>
+                <p>Every accomplishment deserves to be remembered.</p>
+                <a href="/add-memory" class="add-button">
+                    Add Your First Memory
+                </a>
+            </div>
+
+        {{/if}}
+
+    </main>
+
+</body>
+</html>

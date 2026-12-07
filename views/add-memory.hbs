@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add a Memory | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>Add a Memory</h1>
+        <p>Celebrate the moments that brought you closer to your goals.</p>
+    </header>
+
+    <main class="memory-form-container">
+
+        <form action="/add-memory" method="POST"
+              enctype="multipart/form-data">
+
+            <div class="memory-form-group">
+                <label for="title">Memory Title</label>
+                <input type="text" id="title" name="title"
+                       placeholder="Give this memory a name..." required>
+            </div>
+
+            <div class="memory-form-group">
+                <label for="goalId">Related Goal</label>
+                <select id="goalId" name="goalId" required>
+                    <option value="">Select a completed goal</option>
+
+                    {{#each goals}}
+                        <option value="{{id}}">{{title}}</option>
+                    {{/each}}
+
+                </select>
+            </div>
+
+            <div class="memory-form-group">
+                <label for="date">Date of Accomplishment</label>
+                <input type="date" id="date" name="date" required>
+            </div>
+
+            <div class="memory-form-group">
+                <label for="image">Upload a Photo</label>
+                <input type="file" id="image" name="image"
+                       accept="image/*">
+            </div>
+
+            <div class="memory-form-group">
+                <label for="reflection">Your Reflection</label>
+                <textarea id="reflection" name="reflection"
+                          rows="5"
+                          placeholder="Write about this experience..."
+                          required></textarea>
+            </div>
+
+            <div class="memory-form-actions">
+                <button type="submit" class="add-button">
+                    Save Memory
+                </button>
+
+                <a href="/memories" class="cancel-button">
+                    Cancel
+                </a>
+            </div>
+
+        </form>
+
+    </main>
+
+</body>
+</html>
