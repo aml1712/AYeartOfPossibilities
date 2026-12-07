@@ -1,0 +1,175 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Goals | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <main class="goals-page">
+
+        <header class="goals-header">
+            <h1>My Goals</h1>
+            <p>Dream big. Make a plan. Achieve something amazing.</p>
+        </header>
+
+        <!-- Goal Statistics -->
+        <section class="goal-statistics">
+
+            <div class="goal-stat-card">
+                <h2>{{totalGoals}}</h2>
+                <p>Total Goals</p>
+            </div>
+
+            <div class="goal-stat-card">
+                <h2>{{completedGoals}}</h2>
+                <p>Completed</p>
+            </div>
+
+            <div class="goal-stat-card">
+                <h2>{{remainingGoals}}</h2>
+                <p>Remaining</p>
+            </div>
+
+        </section>
+
+        <!-- Add a Goal -->
+        <section class="add-goal-section">
+
+            <h2>Create a New Goal</h2>
+            <p>What would you like to accomplish?</p>
+
+            <form action="/add-goal" method="POST">
+
+                <label for="title">Goal Title</label>
+                <input
+                    type="text"
+                    id="title"
+                    name="title"
+                    placeholder="Example: Visit Italy"
+                    required
+                >
+
+                <label for="description">Description</label>
+                <textarea
+                    id="description"
+                    name="description"
+                    placeholder="Describe what you want to accomplish..."
+                ></textarea>
+
+                <label for="category">Category</label>
+                <select id="category" name="category" required>
+                    <option value="">Choose a category</option>
+                    <option value="Travel">Travel</option>
+                    <option value="Fitness">Fitness</option>
+                    <option value="Career">Career</option>
+                    <option value="Education">Education</option>
+                    <option value="Personal Growth">Personal Growth</option>
+                </select>
+
+                <label for="targetDate">Target Date</label>
+                <input
+                    type="date"
+                    id="targetDate"
+                    name="targetDate"
+                    required
+                >
+
+                <button type="submit">+ Add My Goal</button>
+
+            </form>
+
+        </section>
+
+        <!-- Goal Checklist -->
+        <section class="goal-list-section">
+
+            <h2>My Goal Checklist</h2>
+
+            {{#if goals.length}}
+
+                <div class="goals-grid">
+
+                    {{#each goals}}
+
+                        <article class="goal-card">
+
+                            <div class="goal-card-header">
+                                <span class="goal-category">{{category}}</span>
+
+                                {{#if completed}}
+                                    <span class="goal-status">Completed</span>
+                                {{else}}
+                                    <span class="goal-status">In Progress</span>
+                                {{/if}}
+                            </div>
+
+                            <h3>{{title}}</h3>
+
+                            <p>{{description}}</p>
+
+                            <p class="goal-date">
+                                Target Date: {{targetDate}}
+                            </p>
+
+                            <form action="/complete-goal/{{id}}" method="POST">
+                                <button type="submit">
+                                    {{#if completed}}
+                                        Mark as Incomplete
+                                    {{else}}
+                                        Mark as Complete ✓
+                                    {{/if}}
+                                </button>
+                            </form>
+
+                            <div class="goal-card-actions">
+
+                                <a href="/edit-goal/{{id}}" class="edit-button">
+                                    Edit
+                                </a>
+
+                                <form
+                                    action="/delete-goal/{{id}}"
+                                    method="POST"
+                                    onsubmit="return confirm('Delete this goal?');"
+                                >
+                                    <button type="submit" class="delete-button">
+                                        Delete
+                                    </button>
+                                </form>
+
+                            </div>
+
+                        </article>
+
+                    {{/each}}
+
+                </div>
+
+            {{else}}
+
+                <p class="no-goals">
+                    You haven't added any goals yet. Start by creating your first one!
+                </p>
+
+            {{/if}}
+
+        </section>
+
+    </main>
+
+</body>
+</html>

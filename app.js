@@ -206,6 +206,106 @@ app.post("/delete-inspiration/:id", (req, res) => {
     res.redirect("/");
 });
 
+// ==============================
+// GOALS DATA STORAGE
+// ==============================
+
+const goalsFile = path.join(__dirname, "data", "goals.json");
+
+// Read saved goals
+function getGoals() {
+    return JSON.parse(fs.readFileSync(goalsFile, "utf8"));
+}
+
+// Save goals
+function saveGoals(goals) {
+    fs.writeFileSync(goalsFile, JSON.stringify(goals, null, 2));
+}
+
+
+// ==============================
+// MY GOALS PAGE
+// ==============================
+
+app.get("/goals", (req, res) => {
+
+    const goals = getGoals();
+
+    const totalGoals = goals.length;
+
+    const completedGoals = goals.filter(
+        goal => goal.completed
+    ).length;
+
+    const remainingGoals = totalGoals - completedGoals;
+
+    res.render("goals", {
+        goals,
+        totalGoals,
+        completedGoals,
+        remainingGoals
+    });
+
+});
+
+
+// ==============================
+// ADD A NEW GOAL
+// ==============================
+
+app.post("/add-goal", (req, res) => {
+
+    const goals = getGoals();
+
+    const newGoal = {
+        id: Date.now(),
+        title: req.body.title,
+        description: req.body.description,
+        category: req.body.category,
+        targetDate: req.body.targetDate,
+        completed: false,
+        completionDate: null
+    };
+
+    goals.push(newGoal);
+
+    saveGoals(goals);
+
+    res.redirect("/goals");
+
+});
+
+
+// ==============================
+// COMPLETE OR UNCOMPLETE GOAL
+// ==============================
+
+app.post("/complete-goal/:id", (req, res) => {
+
+    const goals = getGoals();
+
+    const goal = goals.find(
+        item => item.id.toString() === req.params.id
+    );
+
+    if (!goal) {
+        return res.status(404).send("Goal not found.");
+    }
+
+    goal.completed = !goal.completed;
+
+    if (goal.completed) {
+        goal.completionDate = new Date().toISOString().split("T")[0];
+    } else {
+        goal.completionDate = null;
+    }
+
+    saveGoals(goals);
+
+    res.redirect("/goals");
+
+});
+
 
 
 
