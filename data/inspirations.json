@@ -1,46 +1,47 @@
 [
   {
-    "id": 1796682882545,
-    "image": "/uploads/1796682882534.svg",
+    "id": 1796701430589,
+    "type": "image",
+    "image": "/uploads/1796701430577.jpeg",
     "quote": "",
-    "caption": "Get a full Time Job with Miami Heat",
-    "category": "Career",
-    "date": "12/7/2026"
-  },
-  {
-    "id": 1796698558453,
-    "type": "quote",
-    "image": null,
-    "quote": "What I believe I will achieve",
-    "caption": "Live Laugh Love",
+    "caption": "Visit California",
     "category": "Travel",
     "date": "12/8/2026"
   },
   {
-    "id": 1796698615282,
+    "id": 1796701483492,
+    "type": "quote",
+    "image": null,
+    "quote": "And when the things on your vision board become the things on your camera roll, make sure you notice",
+    "caption": "just be patient :)",
+    "category": "Travel",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796701604486,
     "type": "image",
-    "image": "/uploads/1796698615260.jpg",
+    "image": "/uploads/1796701604253.png",
     "quote": "",
-    "caption": "Learn to Surf",
-    "category": "Fitness",
+    "caption": "Get a Full Time Job",
+    "category": "Career",
     "date": "12/8/2026"
   },
   {
-    "id": 1796698792721,
+    "id": 1796701642381,
     "type": "quote",
     "image": null,
-    "quote": "Creating my dream life one day at a time",
-    "caption": "Take it easy",
-    "category": "Lifestyle",
-    "date": "12/8/2026"
-  },
-  {
-    "id": 1796699086528,
-    "type": "quote",
-    "image": null,
-    "quote": "Loving Life",
-    "caption": "smile :)",
+    "quote": "Everything I imagine will soon be my reality",
+    "caption": "Don't ever give up",
     "category": "",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796701794912,
+    "type": "image",
+    "image": "/uploads/1796701794875.jpg",
+    "quote": "",
+    "caption": "Graduate College",
+    "category": "Education",
     "date": "12/8/2026"
   }
 ]

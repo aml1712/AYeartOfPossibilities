@@ -1,37 +1,55 @@
 [
   {
-    "id": 1796684043210,
-    "title": "Graduate College",
-    "description": "Graduate College with my bachelors degree and a 3.0 GPA",
-    "category": "Education",
-    "targetDate": "2027-05-01",
-    "completed": false,
-    "completionDate": null
-  },
-  {
-    "id": 1796684243841,
-    "title": "Get a Full Time Job",
-    "description": "Get a full time job making at least 80k a year",
-    "category": "Travel",
-    "targetDate": "12/07/2026",
-    "completed": false,
-    "completionDate": null
-  },
-  {
-    "id": 1796684544756,
+    "id": 1796701890616,
     "title": "Visit California",
-    "description": "Go back to San Fransico ",
+    "description": "Visit SoCal again during the summer",
     "category": "Travel",
-    "targetDate": "20/06/2027",
+    "targetDate": "05/01/2026",
+    "completed": true,
+    "completionDate": "12/08/2026"
+  },
+  {
+    "id": 1796701938097,
+    "title": "Go to the Beach",
+    "description": "Go swimming in the ocean and enjoy a beach day ",
+    "category": "Travel",
+    "targetDate": "06/07/2026",
+    "completed": true,
+    "completionDate": "12/08/2026"
+  },
+  {
+    "id": 1796701974466,
+    "title": "Make New Friends",
+    "description": "Put myself out there, make new friendships",
+    "category": "Personal Growth",
+    "targetDate": "12/31/2026",
+    "completed": true,
+    "completionDate": "12/08/2026"
+  },
+  {
+    "id": 1796702004750,
+    "title": "Save Money",
+    "description": "Save 10k by the end of the year",
+    "category": "Personal Growth",
+    "targetDate": "12/31/2026",
     "completed": false,
     "completionDate": null
   },
   {
-    "id": 1796686649268,
-    "title": "Learn How to Surf",
-    "description": "I want to take surfing lessons and learn how to surf",
+    "id": 1796702029669,
+    "title": "Eat Healthier",
+    "description": "Eat a more balanced, healthier diet on the daily",
+    "category": "Personal Growth",
+    "targetDate": "12/31/2026",
+    "completed": false,
+    "completionDate": null
+  },
+  {
+    "id": 1796702055055,
+    "title": "Walk More",
+    "description": "Walk 10k+ steps every day",
     "category": "Fitness",
-    "targetDate": "05/01/2027",
+    "targetDate": "12/31/2026",
     "completed": false,
     "completionDate": null
   }

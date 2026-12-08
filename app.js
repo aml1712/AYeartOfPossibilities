@@ -600,6 +600,7 @@ app.post("/delete-goal/:id", (req, res) => {
 
 //--------------------------------------- MY PICTURES ---------------------------------
 // My Pictures page
+// My Pictures page
 app.get("/pictures", (req, res) => {
 
     const memories = getMemories();
@@ -609,25 +610,25 @@ app.get("/pictures", (req, res) => {
 
     // Add photos from My Memories
     memories.forEach(memory => {
-
         if (memory.image) {
             pictures.push({
                 image: memory.image,
+                source: "memory",
                 date: memory.createdAt || 0
             });
         }
-
     });
 
     // Add independently uploaded pictures
-    uploadedPictures.forEach(picture => {
-
-        pictures.push({
-            image: picture.image,
-            date: picture.createdAt || 0
-        });
-
+   // Add independently uploaded pictures
+uploadedPictures.forEach(picture => {
+    pictures.push({
+        id: picture.id,
+        image: picture.image,
+        source: "uploaded",
+        date: picture.createdAt || 0
     });
+});
 
     // Newest pictures first
     pictures.sort((a, b) => b.date - a.date);
@@ -676,6 +677,48 @@ app.post("/add-picture", upload.array("pictures", 20), (req, res) => {
     res.redirect("/pictures");
 
 });
+
+
+// Delete a picture uploaded directly to My Pictures
+app.post("/delete-picture/:id", (req, res) => {
+
+    const pictures = getPictures();
+
+    // Find the picture using its ID
+    const index = pictures.findIndex(
+        picture => picture.id.toString() === req.params.id
+    );
+
+    if (index === -1) {
+        return res.status(404).send("Picture not found.");
+    }
+
+    const picture = pictures[index];
+
+    // Delete the uploaded image file
+    if (picture.image && picture.image.startsWith("/uploads/")) {
+
+        const imageFile = path.join(
+            __dirname,
+            "public",
+            "uploads",
+            path.basename(picture.image)
+        );
+
+        if (fs.existsSync(imageFile)) {
+            fs.unlinkSync(imageFile);
+        }
+    }
+
+    // Remove only this picture from pictures.json
+    pictures.splice(index, 1);
+
+    savePictures(pictures);
+
+    res.redirect("/pictures");
+
+});
+
 
 //--------------------------------------- END OF MY PICTURES ---------------------------------
 

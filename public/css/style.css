@@ -1373,6 +1373,62 @@ footer span {
 }
 
 
+.instagram-picture {
+    position: relative;
+}
+
+.delete-picture-form {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+}
+
+.delete-picture-button {
+    background: rgba(160, 55, 55, 0.9);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    padding: 7px 12px;
+    font-size: 12px;
+    cursor: pointer;
+}
+
+.delete-picture-button:hover {
+    background: #963333;
+}
+
+
+/* Right-click picture menu */
+.instagram-picture {
+    position: relative;
+}
+
+.picture-context-menu {
+    display: none;
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    z-index: 10;
+    background: white;
+    border-radius: 8px;
+    padding: 5px;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.2);
+}
+
+.context-delete-button {
+    background: white;
+    color: #b33a3a;
+    border: none;
+    padding: 10px 14px;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 13px;
+}
+
+.context-delete-button:hover {
+    background: #f8eeee;
+}
+
 
 /* ------------------------------------- VISION BOARD INSPIRATION CARDS UPDATED --------------------------------- */
 

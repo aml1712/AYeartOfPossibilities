@@ -7,6 +7,47 @@
     <title>My Pictures | A Year of Possibilities</title>
     <link rel="stylesheet" href="/css/style.css">
 </head>
+
+
+
+<script>
+    document.addEventListener("contextmenu", function(event) {
+
+        // Find the picture that was right-clicked
+        const picture = event.target.closest(".instagram-picture");
+
+        if (!picture) return;
+
+        // Find its delete menu
+        const menu = picture.querySelector(".picture-context-menu");
+
+        // Only show a menu for directly uploaded pictures
+        if (!menu) return;
+
+        // Prevent the normal browser right-click menu
+        event.preventDefault();
+
+        // Close all other picture menus
+        document.querySelectorAll(".picture-context-menu").forEach(item => {
+            item.style.display = "none";
+        });
+
+        // Display the selected picture's menu
+        menu.style.display = "block";
+    });
+
+    // Close menus when clicking outside a picture
+    document.addEventListener("click", function(event) {
+
+        if (!event.target.closest(".instagram-picture")) {
+            document.querySelectorAll(".picture-context-menu").forEach(menu => {
+                menu.style.display = "none";
+            });
+        }
+    });
+</script>
+
+
 <body>
 
     <nav class="main-navigation">
@@ -58,13 +99,26 @@
 
         <div class="instagram-grid">
 
-            {{#each pictures}}
+           {{#each pictures}}
+    <div class="instagram-picture">
 
-                <div class="instagram-picture">
-                    <img src="{{image}}" alt="My picture">
-                </div>
+        <img src="{{image}}" alt="My picture">
 
-            {{/each}}
+        {{#if id}}
+            <div class="picture-context-menu">
+                <form action="/delete-picture/{{id}}" method="POST"
+                      onsubmit="return confirm('Are you sure you want to delete this picture?');">
+
+                    <button type="submit" class="context-delete-button">
+                        Delete Picture
+                    </button>
+
+                </form>
+            </div>
+        {{/if}}
+
+    </div>
+{{/each}}
 
         </div>
 
