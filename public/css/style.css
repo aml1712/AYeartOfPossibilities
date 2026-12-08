@@ -1262,3 +1262,524 @@ footer span {
         padding: 18px;
     }
 }
+
+
+
+/* ---------------------------------------- MY PICTURES PAGE --------------------------------- */
+
+.instagram-gallery {
+    max-width: 1000px;
+    margin: 30px auto 70px;
+    padding: 0 15px;
+}
+
+.instagram-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 4px;
+}
+
+.instagram-picture {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    overflow: hidden;
+    background: #e9e2d9;
+}
+
+.instagram-picture img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.3s ease;
+}
+
+.instagram-picture:hover img {
+    transform: scale(1.04);
+}
+
+/* Tablet */
+@media (max-width: 750px) {
+    .instagram-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 3px;
+    }
+}
+
+/* Mobile */
+@media (max-width: 480px) {
+    .instagram-gallery {
+        padding: 0 5px;
+    }
+
+    .instagram-grid {
+        gap: 2px;
+    }
+}
+
+
+/* MY PICTURES UPLOAD SECTION */
+
+.gallery-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-bottom: 25px;
+}
+
+.gallery-heading h2 {
+    color: #51483f;
+    font-size: 26px;
+}
+
+.picture-upload-form {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin-bottom: 30px;
+    padding: 20px;
+    background: #f0ebe4;
+    border-radius: 14px;
+}
+
+.picture-upload-form label {
+    color: #51483f;
+    font-weight: bold;
+}
+
+.picture-upload-form input {
+    max-width: 100%;
+    color: #776b5f;
+}
+
+.picture-upload-form button {
+    border: none;
+    cursor: pointer;
+    font-family: inherit;
+}
+
+@media (max-width: 600px) {
+    .gallery-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .picture-upload-form {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+
+
+/* ------------------------------------- VISION BOARD INSPIRATION CARDS UPDATED --------------------------------- */
+
+.inspiration-card {
+    display: inline-block;
+    width: 100%;
+    margin-bottom: 22px;
+    overflow: hidden;
+    box-sizing: border-box;
+    border-radius: 12px;
+    background: #ffffff;
+    box-shadow: 0 4px 15px rgba(81, 72, 63, 0.07);
+}
+
+/* Picture cards */
+.picture-inspiration img {
+    display: block;
+    width: 100%;
+    height: auto;
+    max-height: 550px;
+    object-fit: cover;
+}
+
+.inspiration-card-content {
+    padding: 20px;
+}
+
+.inspiration-category {
+    display: block;
+    margin-bottom: 10px;
+    color: #ad8b6d;
+    font-size: 11px;
+    font-weight: 600;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+}
+
+.inspiration-card-content h3 {
+    margin: 0;
+    color: #51483f;
+    font-family: Georgia, serif;
+    font-size: 21px;
+    line-height: 1.4;
+}
+
+/* Quote cards */
+.quote-inspiration {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-sizing: border-box;
+    min-height: 260px;
+    padding: 30px 28px;
+    text-align: center;
+    background: #eae0d3;
+}
+
+.quote-decoration {
+    margin-bottom: 20px;
+    color: #b89978;
+    font-size: 27px;
+}
+
+.quote-inspiration blockquote {
+    margin: 0;
+    color: #51483f;
+    font-family: Georgia, serif;
+    font-size: 27px;
+    line-height: 1.5;
+    font-weight: 500;
+}
+
+.quote-attribution {
+    margin: 22px 0 0;
+    color: #8a7969;
+    font-size: 11px;
+    letter-spacing: 2px;
+}
+
+/* Quote category */
+.quote-inspiration .inspiration-category {
+    margin-top: 22px;
+    margin-bottom: 0;
+}
+
+/* Card buttons */
+.inspiration-card .card-actions {
+    display: flex;
+    justify-content: flex-start;
+    align-items: center;
+    gap: 10px;
+    margin-top: 18px;
+}
+
+.inspiration-card .card-actions form {
+    margin: 0;
+}
+
+/* Quote card buttons */
+.quote-inspiration .card-actions {
+    justify-content: center;
+}
+
+/* Responsive quote text */
+@media (max-width: 600px) {
+    .quote-inspiration {
+        min-height: 220px;
+        padding: 25px 20px;
+    }
+
+    .quote-inspiration blockquote {
+        font-size: 22px;
+    }
+}
+
+
+
+
+/* -------------------------------------------- MY PROGRESS -------------------------------------------- */
+
+.progress-container {
+    max-width: 1150px;
+    margin: 40px auto 75px;
+    padding: 0 25px;
+}
+
+/* Summary statistics */
+.progress-stats {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 22px;
+    margin-bottom: 28px;
+}
+
+.progress-stat-card {
+    padding: 28px;
+    background: #ffffff;
+    border: 1px solid #e6ded4;
+    border-radius: 16px;
+    box-shadow: 0 3px 12px rgba(81, 72, 63, 0.05);
+}
+
+.stat-label {
+    color: #8c9b83;
+    font-size: 13px;
+    font-weight: 600;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+}
+
+.progress-stat-card h2 {
+    margin: 12px 0 5px;
+    color: #51483f;
+    font-family: Georgia, serif;
+    font-size: 42px;
+}
+
+.progress-stat-card p {
+    margin: 0;
+    color: #887c70;
+    font-size: 14px;
+}
+
+/* Overall progress */
+.overall-progress-card {
+    margin-bottom: 35px;
+    padding: 32px;
+    background: #eae3d9;
+    border-radius: 18px;
+}
+
+.progress-section-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    margin-bottom: 25px;
+}
+
+.progress-section-heading h2 {
+    margin: 0 0 8px;
+    color: #51483f;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.progress-section-heading p {
+    margin: 0;
+    color: #776b5f;
+}
+
+.progress-percentage {
+    color: #65745e;
+    font-family: Georgia, serif;
+    font-size: 38px;
+    font-weight: bold;
+}
+
+.progress-track,
+.category-progress-track {
+    width: 100%;
+    height: 13px;
+    overflow: hidden;
+    background: #ffffff;
+    border-radius: 20px;
+}
+
+.progress-fill,
+.category-progress-fill {
+    height: 100%;
+    background: #8c9b83;
+    border-radius: 20px;
+    transition: width 0.4s ease;
+}
+
+.progress-message {
+    margin: 18px 0 0;
+    color: #65745e;
+    font-size: 15px;
+    font-weight: 600;
+}
+
+/* Section headings */
+.section-heading {
+    margin-bottom: 22px;
+}
+
+.section-heading h2 {
+    margin: 0 0 8px;
+    color: #51483f;
+    font-family: Georgia, serif;
+    font-size: 27px;
+}
+
+.section-heading p {
+    margin: 0;
+    color: #887c70;
+    font-size: 15px;
+}
+
+/* Category progress */
+.category-progress-section {
+    margin-bottom: 45px;
+}
+
+.category-progress-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 18px;
+}
+
+.category-progress-card {
+    padding: 23px;
+    background: #ffffff;
+    border: 1px solid #e6ded4;
+    border-radius: 15px;
+}
+
+.category-progress-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 15px;
+}
+
+.category-progress-heading h3 {
+    margin: 0;
+    color: #51483f;
+    font-size: 18px;
+}
+
+.category-progress-heading span {
+    color: #8c9b83;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+.category-progress-track {
+    height: 9px;
+    background: #eee9e2;
+}
+
+.category-progress-card p {
+    margin: 10px 0 0;
+    color: #887c70;
+    font-size: 13px;
+}
+
+/* Completed goals */
+.completed-goals-section {
+    margin-top: 45px;
+}
+
+.completed-goals-grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 15px;
+}
+
+.completed-goal-card {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+    padding: 22px;
+    background: #ffffff;
+    border: 1px solid #e6ded4;
+    border-radius: 15px;
+}
+
+.completed-check {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-shrink: 0;
+    width: 30px;
+    height: 30px;
+    background: #e6ebe2;
+    color: #65745e;
+    border-radius: 50%;
+    font-weight: bold;
+}
+
+.completed-goal-card h3 {
+    margin: 0 0 7px;
+    color: #51483f;
+    font-size: 17px;
+}
+
+.completed-goal-card p {
+    margin: 0 0 6px;
+    color: #8c9b83;
+    font-size: 13px;
+}
+
+.completed-goal-card small {
+    color: #887c70;
+}
+
+/* Empty states */
+.progress-empty {
+    padding: 35px;
+    text-align: center;
+    background: #f0ebe4;
+    border-radius: 15px;
+}
+
+.progress-empty h3 {
+    color: #51483f;
+    font-family: Georgia, serif;
+}
+
+.progress-empty p {
+    color: #887c70;
+    margin-bottom: 20px;
+}
+
+/* Responsive layout */
+@media (max-width: 750px) {
+    .progress-stats {
+        grid-template-columns: 1fr;
+    }
+
+    .category-progress-grid,
+    .completed-goals-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .overall-progress-card {
+        padding: 23px;
+    }
+}
+
+@media (max-width: 480px) {
+    .progress-section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .progress-percentage {
+        font-size: 32px;
+    }
+
+    .progress-container {
+        padding: 0 15px;
+    }
+}
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

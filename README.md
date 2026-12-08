@@ -49,7 +49,7 @@ PAGE 3 : MY MEMORIES
     - Display accomplishments in a gallery
 
 PAGE 4 : MY PROGRESS
-    - Display total goals created
+    - Display total goals created jjjnnn
     - Display completed goals
     - Display incomplete goals
     - Calculate goal completion percentage
@@ -67,7 +67,7 @@ PAGE 5 : MY PICTURES
 
 4. WireFrames
 --------------------
-(/WireFrames/HomePageWireFrame.png)
+<img src="/WireFrames/VisionBoardGrowth1.png">
 
 
 

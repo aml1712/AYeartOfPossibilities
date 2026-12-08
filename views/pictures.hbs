@@ -1,0 +1,83 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Pictures | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>My Photo Collection</h1>
+        <p>All the moments I've captured along the way.</p>
+    </header>
+
+   <main class="instagram-gallery">
+
+    <div class="gallery-heading">
+        <h2>My Photo Collection</h2>
+
+        <a href="#upload-picture" class="add-button">
+            + Add Pictures
+        </a>
+    </div>
+
+    <form action="/add-picture"
+          method="POST"
+          enctype="multipart/form-data"
+          id="upload-picture"
+          class="picture-upload-form">
+
+        <label for="pictures">Choose Pictures</label>
+
+        <input type="file"
+               id="pictures"
+               name="pictures"
+               accept="image/*"
+               multiple
+               required>
+
+        <button type="submit" class="add-button">
+            Upload Pictures
+        </button>
+
+    </form>
+
+    {{#if pictures.length}}
+
+        <div class="instagram-grid">
+
+            {{#each pictures}}
+
+                <div class="instagram-picture">
+                    <img src="{{image}}" alt="My picture">
+                </div>
+
+            {{/each}}
+
+        </div>
+
+    {{else}}
+
+        <div class="empty-pictures">
+            <h2>Your gallery is waiting!</h2>
+            <p>Upload your favorite pictures to get started.</p>
+        </div>
+
+    {{/if}}
+
+</main>
+
+</body>
+</html>

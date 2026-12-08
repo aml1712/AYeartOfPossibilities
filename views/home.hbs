@@ -171,35 +171,77 @@
 
                 <div class="pin-card">
 
-                    {{#each inspirations}}
-    <div class="pin-card">
+                    
+{{#each inspirations}}
 
-        {{#if image}}
+    {{#if image}}
+
+        <!-- PICTURE INSPIRATION CARD -->
+        <div class="inspiration-card picture-inspiration">
+
             <img src="{{image}}" alt="{{caption}}">
-        {{/if}}
 
-        {{#if quote}}
-            <blockquote>"{{quote}}"</blockquote>
-        {{/if}}
+            <div class="inspiration-card-content">
 
-        <h3>{{caption}}</h3>
-        <p class="pin-category">{{category}}</p>
-        <small>Added {{date}}</small>
+                <span class="inspiration-category">
+                    {{category}}
+                </span>
 
-        <div class="card-actions">
-            <a href="/edit-inspiration/{{id}}" class="edit-button">
-                Edit
-            </a>
+                <h3>{{caption}}</h3>
 
-            <form action="/delete-inspiration/{{id}}" method="POST"
-                  onsubmit="return confirm('Are you sure you want to delete this inspiration?');">
-                <button type="submit" class="delete-button">
-                    Delete
-                </button>
-            </form>
+                <div class="card-actions">
+                    <a href="/edit-inspiration/{{id}}" class="edit-button">
+                        Edit
+                    </a>
+
+                    <form action="/delete-inspiration/{{id}}" method="POST"
+                        onsubmit="return confirm('Delete this inspiration?');">
+                        <button type="submit" class="delete-button">
+                            Delete
+                        </button>
+                    </form>
+                </div>
+
+            </div>
+
         </div>
 
-    </div>
+    {{else}}
+
+        <!-- QUOTE INSPIRATION CARD -->
+        <div class="inspiration-card quote-inspiration">
+
+            <div class="quote-decoration">✳</div>
+
+            <blockquote>
+                "{{quote}}"
+            </blockquote>
+
+            {{#if caption}}
+                <p class="quote-attribution">{{caption}}</p>
+            {{/if}}
+
+            <span class="inspiration-category">
+                {{category}}
+            </span>
+
+            <div class="card-actions">
+                <a href="/edit-inspiration/{{id}}" class="edit-button">
+                    Edit
+                </a>
+
+                <form action="/delete-inspiration/{{id}}" method="POST"
+                    onsubmit="return confirm('Delete this inspiration?');">
+                    <button type="submit" class="delete-button">
+                        Delete
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    {{/if}}
+
 {{/each}}
 
         
@@ -220,12 +262,7 @@
 
             <p>
                 Add pictures, quotes, and inspiration
-                that represent the life you want to create.
-            </p>
-
-            <p class="coming-soon">
-                Image uploads and personalized inspiration
-                will be added in the next development step.
+                that represent the life you will create.
             </p>
 
         </section>
@@ -236,7 +273,7 @@
     <!-- FOOTER -->
     <footer>
         <p>A YEAR OF POSSIBILITIES</p>
-        <span>But what if it all works out?.</span>
+        <span>But what if it all works out?</span>
     </footer>
 
 

@@ -6,5 +6,41 @@
     "caption": "Get a full Time Job with Miami Heat",
     "category": "Career",
     "date": "12/7/2026"
+  },
+  {
+    "id": 1796698558453,
+    "type": "quote",
+    "image": null,
+    "quote": "What I believe I will achieve",
+    "caption": "Live Laugh Love",
+    "category": "Travel",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796698615282,
+    "type": "image",
+    "image": "/uploads/1796698615260.jpg",
+    "quote": "",
+    "caption": "Learn to Surf",
+    "category": "Fitness",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796698792721,
+    "type": "quote",
+    "image": null,
+    "quote": "Creating my dream life one day at a time",
+    "caption": "Take it easy",
+    "category": "Lifestyle",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796699086528,
+    "type": "quote",
+    "image": null,
+    "quote": "Loving Life",
+    "caption": "smile :)",
+    "category": "",
+    "date": "12/8/2026"
   }
 ]

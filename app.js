@@ -1,6 +1,6 @@
 const express = require("express"); //require express to load
 const app = express(); //app variable becomes how you access express framework
-const port = 3000; //creates port
+const port = process.env.PORT || 3000;; //creates port
 const cookieParser = require("cookie-parser"); //loads cookie parser into applicatiom
 const multer = require("multer");
 const path = require("path");
@@ -288,24 +288,40 @@ app.get("/add-inspiration", (req, res) => {
 });
 
 // Submit a new inspiration
+
+
 app.post("/add-inspiration", upload.single("image"), (req, res) => {
+
     const inspirations = getInspirations();
 
     const newInspiration = {
         id: Date.now(),
+        type: req.body.type,
         image: req.file ? "/uploads/" + req.file.filename : null,
-        quote: req.body.quote,
-        caption: req.body.caption,
-        category: req.body.category,
+        quote: req.body.quote || "",
+        caption: req.body.caption || "",
+        category: req.body.type === "image" ? req.body.category : "",
         date: new Date().toLocaleDateString()
     };
+
+    if (newInspiration.type === "quote" && !newInspiration.quote.trim()) {
+        return res.status(400).send("Please enter a quote.");
+    }
+
+    if (newInspiration.type === "image" && !newInspiration.image) {
+        return res.status(400).send("Please upload a picture.");
+    }
+
+    if (newInspiration.type === "image" && !newInspiration.category) {
+        return res.status(400).send("Please choose a picture category.");
+    }
 
     inspirations.push(newInspiration);
 
     saveInspirations(inspirations);
 
-    // Return to homepage after submission
     res.redirect("/");
+
 });
 
 
@@ -405,9 +421,6 @@ app.post("/delete-inspiration/:id", (req, res) => {
 });
 
 //--------------------------------------- END OF INSPIRATION ---------------------------------
-
-
-
 
 
 
@@ -585,12 +598,191 @@ app.post("/delete-goal/:id", (req, res) => {
 
 
 
+//--------------------------------------- MY PICTURES ---------------------------------
+// My Pictures page
+app.get("/pictures", (req, res) => {
+
+    const memories = getMemories();
+    const uploadedPictures = getPictures();
+
+    const pictures = [];
+
+    // Add photos from My Memories
+    memories.forEach(memory => {
+
+        if (memory.image) {
+            pictures.push({
+                image: memory.image,
+                date: memory.createdAt || 0
+            });
+        }
+
+    });
+
+    // Add independently uploaded pictures
+    uploadedPictures.forEach(picture => {
+
+        pictures.push({
+            image: picture.image,
+            date: picture.createdAt || 0
+        });
+
+    });
+
+    // Newest pictures first
+    pictures.sort((a, b) => b.date - a.date);
+
+    res.render("pictures", {
+        pictures: pictures
+    });
+
+});
+
+// Pictures JSON file
+const picturesFile = path.join(__dirname, "data", "pictures.json");
+
+// Get all pictures
+function getPictures() {
+    return JSON.parse(fs.readFileSync(picturesFile, "utf8"));
+}
+
+// Save pictures
+function savePictures(pictures) {
+    fs.writeFileSync(picturesFile, JSON.stringify(pictures, null, 2));
+}
+
+// Upload pictures directly to My Pictures
+app.post("/add-picture", upload.array("pictures", 20), (req, res) => {
+
+    const pictures = getPictures();
+
+    if (!req.files || req.files.length === 0) {
+        return res.status(400).send("Please select at least one picture.");
+    }
+
+    // Save every uploaded picture
+    req.files.forEach(file => {
+
+        pictures.push({
+            id: Date.now() + Math.random(),
+            image: "/uploads/" + file.filename,
+            createdAt: Date.now()
+        });
+
+    });
+
+    savePictures(pictures);
+
+    res.redirect("/pictures");
+
+});
+
+//--------------------------------------- END OF MY PICTURES ---------------------------------
+
+
+
+
+
+//--------------------------------------- MY PROGRESSS ---------------------------------
+
+// My Progress page
+app.get("/progress", (req, res) => {
+
+    const goals = getGoals();
+
+    // Calculate overall goal statistics
+    const totalGoals = goals.length;
+
+    const completedGoalList = goals.filter(goal => goal.completed);
+
+    const completedGoals = completedGoalList.length;
+
+    const remainingGoals = totalGoals - completedGoals;
+
+    // Calculate completion percentage
+    const completionPercentage = totalGoals === 0
+        ? 0
+        : Math.round((completedGoals / totalGoals) * 100);
+
+    // Create a message based on overall progress
+    let progressMessage;
+
+    if (totalGoals === 0) {
+        progressMessage = "Your journey starts with your first goal!";
+    } else if (completionPercentage === 100) {
+        progressMessage = "Amazing! You've completed every goal!";
+    } else if (completionPercentage >= 75) {
+        progressMessage = "You're so close! Keep going!";
+    } else if (completionPercentage >= 50) {
+        progressMessage = "You're making wonderful progress!";
+    } else if (completionPercentage > 0) {
+        progressMessage = "Every accomplishment is a step forward!";
+    } else {
+        progressMessage = "Your goals are waiting. You've got this!";
+    }
+
+    // Group goals by category
+    const categoryMap = {};
+
+    goals.forEach(goal => {
+
+        const category = goal.category || "Other";
+
+        if (!categoryMap[category]) {
+            categoryMap[category] = {
+                category: category,
+                total: 0,
+                completed: 0
+            };
+        }
+
+        categoryMap[category].total++;
+
+        if (goal.completed) {
+            categoryMap[category].completed++;
+        }
+
+    });
+
+    // Calculate each category's completion percentage
+    const categoryStats = Object.values(categoryMap).map(item => {
+
+        return {
+            ...item,
+            percentage: Math.round(
+                (item.completed / item.total) * 100
+            )
+        };
+
+    });
+
+    // Display completed goals newest first
+    completedGoalList.sort((a, b) => {
+        return (b.completionDate || "").localeCompare(
+            a.completionDate || ""
+        );
+    });
+
+    res.render("progress", {
+        totalGoals,
+        completedGoals,
+        remainingGoals,
+        completionPercentage,
+        progressMessage,
+        categoryStats,
+        completedGoalList
+    });
+
+});
+
+
+//--------------------------------------- END OF MY PROGRESSS ---------------------------------
 
 
 
 
 
 // End of Code, Listen to Port
-app.listen(port, () => {
+app.listen(port, "0.0.0.0", () => {
     console.log(`A Year of Possibilities is running on port ${port}`);
 });

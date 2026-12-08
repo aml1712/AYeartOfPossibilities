@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Progress | A Year of Possibilities</title>
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+
+    <nav class="main-navigation">
+        <a href="/" class="nav-button">Home</a>
+        <a href="/goals" class="nav-button">My Goals</a>
+        <a href="/memories" class="nav-button">My Memories</a>
+        <a href="/progress" class="nav-button">My Progress</a>
+        <a href="/pictures" class="nav-button">My Pictures</a>
+        <a href="/inspo" class="nav-button">Add Inspiration +</a>
+    </nav>
+
+    <header class="page-header">
+        <h1>My Progress</h1>
+        <p>What a privilege it is to be busy with the life you once imagined.</p>
+    </header>
+
+    <main class="progress-container">
+
+        <!-- SUMMARY STATISTICS -->
+        <section class="progress-stats">
+
+            <div class="progress-stat-card">
+                <span class="stat-label">Total Goals</span>
+                <h2>{{totalGoals}}</h2>
+                <p>Dreams you've set</p>
+            </div>
+
+            <div class="progress-stat-card">
+                <span class="stat-label">Completed</span>
+                <h2>{{completedGoals}}</h2>
+                <p>Goals you've accomplished</p>
+            </div>
+
+            <div class="progress-stat-card">
+                <span class="stat-label">Remaining</span>
+                <h2>{{remainingGoals}}</h2>
+                <p>Goals still in progress</p>
+            </div>
+
+        </section>
+
+        <!-- OVERALL PROGRESS -->
+        <section class="overall-progress-card">
+
+            <div class="progress-section-heading">
+                <div>
+                    <h2>Overall Progress</h2>
+                    <p>Small Steps Everyday</p>
+                </div>
+
+                <span class="progress-percentage">
+                    {{completionPercentage}}%
+                </span>
+            </div>
+
+            <div class="progress-track">
+                <div class="progress-fill"
+                     style="width: {{completionPercentage}}%;">
+                </div>
+            </div>
+
+            <p class="progress-message">{{progressMessage}}</p>
+
+        </section>
+
+        <!-- CATEGORY PROGRESS -->
+        <section class="category-progress-section">
+
+            <div class="section-heading">
+                <h2>Progress by Category</h2>
+                <p>See which areas of your life you're focusing on.</p>
+            </div>
+
+            {{#if categoryStats.length}}
+
+                <div class="category-progress-grid">
+
+                    {{#each categoryStats}}
+
+                        <div class="category-progress-card">
+
+                            <div class="category-progress-heading">
+                                <h3>{{category}}</h3>
+                                <span>{{completed}} / {{total}}</span>
+                            </div>
+
+                            <div class="category-progress-track">
+                                <div class="category-progress-fill"
+                                     style="width: {{percentage}}%;">
+                                </div>
+                            </div>
+
+                            <p>{{percentage}}% completed</p>
+
+                        </div>
+
+                    {{/each}}
+
+                </div>
+
+            {{else}}
+
+                <div class="progress-empty">
+                    <h3>Your progress starts with a goal!</h3>
+                    <p>Add some goals to see your progress here.</p>
+                    <a href="/goals" class="add-button">Create a Goal</a>
+                </div>
+
+            {{/if}}
+
+        </section>
+
+        <!-- COMPLETED GOALS -->
+        <section class="completed-goals-section">
+
+            <div class="section-heading">
+                <h2>Goals You've Accomplished</h2>
+                <p>There is a past version of you that is <em>so proud</em> of how far you've come.</p>
+            </div>
+
+            {{#if completedGoalList.length}}
+
+                <div class="completed-goals-grid">
+
+                    {{#each completedGoalList}}
+
+                        <div class="completed-goal-card">
+                            <span class="completed-check">✓</span>
+
+                            <div>
+                                <h3>{{title}}</h3>
+                                <p>{{category}}</p>
+                                <small>Completed: {{completionDate}}</small>
+                            </div>
+                        </div>
+
+                    {{/each}}
+
+                </div>
+
+            {{else}}
+
+                <div class="progress-empty">
+                    <h3>Your accomplishments will appear here!</h3>
+                    <p>Complete a goal to add it to your achievements.</p>
+                </div>
+
+            {{/if}}
+
+        </section>
+
+    </main>
+
+</body>
+</html>
