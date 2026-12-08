@@ -67,7 +67,7 @@ PAGE 5 : MY PICTURES
 
 4. WireFrames
 --------------------
-<img src="/WireFrames/VisionBoardGrowth1.png">
+<img src="/WireFrames/HomePageWireFrame.png">
 
 
 
