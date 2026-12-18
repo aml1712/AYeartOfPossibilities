@@ -1,0 +1,47 @@
+[
+  {
+    "id": 1796701430589,
+    "type": "image",
+    "image": "/uploads/1796701430577.jpeg",
+    "quote": "",
+    "caption": "Visit California",
+    "category": "Travel",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796701483492,
+    "type": "quote",
+    "image": null,
+    "quote": "And when the things on your vision board become the things on your camera roll, make sure you notice",
+    "caption": "just be patient :)",
+    "category": "Travel",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796701604486,
+    "type": "image",
+    "image": "/uploads/1796701604253.png",
+    "quote": "",
+    "caption": "Get a Full Time Job",
+    "category": "Career",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796701642381,
+    "type": "quote",
+    "image": null,
+    "quote": "Everything I imagine will soon be my reality",
+    "caption": "Don't ever give up",
+    "category": "",
+    "date": "12/8/2026"
+  },
+  {
+    "id": 1796701794912,
+    "type": "image",
+    "image": "/uploads/1796701794875.jpg",
+    "quote": "",
+    "caption": "Graduate College",
+    "category": "Education",
+    "date": "12/8/2026"
+  }
+]

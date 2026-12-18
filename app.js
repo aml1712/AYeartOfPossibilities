@@ -7,28 +7,73 @@ const path = require("path");
 const fs = require("fs");
 
 
+
+// ---------------------------------------------
+// PERMANENT RENDER STORAGE
+// ---------------------------------------------
+
+const DATA_DIR = path.join("/var/data", "data");
+const UPLOAD_DIR = path.join("/var/data", "uploads");
+
+// Create permanent storage folders
+fs.mkdirSync(DATA_DIR, { recursive: true });
+fs.mkdirSync(UPLOAD_DIR, { recursive: true });
+
+// Copy existing project data to the disk on first deployment.
+// Existing disk files are never overwritten.
+const migrationDataDir = path.join(__dirname, "migration-data", "data");
+const migrationUploadsDir = path.join(__dirname, "migration-data", "uploads");
+
+if (fs.existsSync(migrationDataDir)) {
+    fs.readdirSync(migrationDataDir).forEach(file => {
+        const source = path.join(migrationDataDir, file);
+        const destination = path.join(DATA_DIR, file);
+
+        if (fs.statSync(source).isFile() && !fs.existsSync(destination)) {
+            fs.copyFileSync(source, destination);
+        }
+    });
+}
+
+if (fs.existsSync(migrationUploadsDir)) {
+    fs.readdirSync(migrationUploadsDir).forEach(file => {
+        const source = path.join(migrationUploadsDir, file);
+        const destination = path.join(UPLOAD_DIR, file);
+
+        if (fs.statSync(source).isFile() && !fs.existsSync(destination)) {
+            fs.copyFileSync(source, destination);
+        }
+    });
+}
+
+
 app.set("view engine", "hbs");
+
+// Serve uploaded pictures from the permanent Render disk
+app.use("/uploads", express.static(UPLOAD_DIR));
+
+// Serve the rest of the website's public files
 app.use(express.static("public"));
 app.use(express.urlencoded({extended: true}));
 app.use(cookieParser());
 
-//Storage
+
+// Storage
 const storage = multer.diskStorage({
+
+    // Save uploaded pictures to the permanent Render disk
     destination: function (req, file, cb) {
-        const uploadPath = path.join(__dirname, "public", "uploads");
-
-        // Create the folder if it doesn't exist
-        fs.mkdirSync(uploadPath, { recursive: true });
-
-        cb(null, uploadPath);
+        cb(null, UPLOAD_DIR);
     },
 
+    // Give each uploaded picture a unique filename
     filename: function (req, file, cb) {
         cb(null, Date.now() + path.extname(file.originalname));
     }
+
 });
 
-const upload = multer({ storage: storage }); //storage
+const upload = multer({ storage: storage });
 
 
 
@@ -232,7 +277,7 @@ app.get("/memories", (req, res) => {
 
 
 // Memories JSON file
-const memoriesFile = path.join(__dirname, "data", "memories.json");
+const memoriesFile = path.join(DATA_DIR, "memories.json");
 
 // Get all memories
 function getMemories() {
@@ -255,7 +300,7 @@ function saveMemories(memories) {
 
 
 // Location of the inspiration data file
-const inspirationFile = path.join(__dirname, "data", "inspirations.json");
+const inspirationFile = path.join(DATA_DIR, "inspirations.json");
 
 // Read saved inspiration entries
 function getInspirations() {
@@ -428,7 +473,7 @@ app.post("/delete-inspiration/:id", (req, res) => {
 
 //--------------------------------------- GOALS ---------------------------------
 
-const goalsFile = path.join(__dirname, "data", "goals.json");
+const goalsFile = path.join(DATA_DIR, "goals.json");
 
 // Read saved goals
 function getGoals() {
@@ -640,7 +685,7 @@ uploadedPictures.forEach(picture => {
 });
 
 // Pictures JSON file
-const picturesFile = path.join(__dirname, "data", "pictures.json");
+const picturesFile = path.join(DATA_DIR, "pictures.json");
 
 // Get all pictures
 function getPictures() {
